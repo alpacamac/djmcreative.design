@@ -82,7 +82,9 @@ img{display:block;max-width:100%}
 .strip{overflow:hidden;width:100%}
 .track{display:flex;gap:var(--a-gap,4px);width:max-content;will-change:transform;animation:drift var(--dur,60s) linear infinite;animation-direction:var(--dir,normal)}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
-.artist:hover .track,.artist:focus-within .track{animation-play-state:paused}
+@media(hover:hover){.artist:hover .track,.artist:focus-within .track{animation-play-state:paused}}
+.track{backface-visibility:hidden}
+@media(hover:none){.strip .shot figcaption{display:none}}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
 .strip .shot{flex:none;width:var(--a-w,clamp(300px,41vw,450px));height:var(--a-h,var(--a-w,clamp(300px,41vw,450px)))}
 .strip .ph{flex:none;width:var(--a-w,clamp(300px,41vw,450px));height:var(--a-h,var(--a-w,clamp(300px,41vw,450px)));background:linear-gradient(160deg,#121418,#0b0c0f)}
@@ -367,7 +369,8 @@ function layoutStrips() {
   });
 }
 let stripTimer;
-addEventListener("resize", () => { clearTimeout(stripTimer); stripTimer = setTimeout(layoutStrips, 120); });
+let stripW = innerWidth;
+addEventListener("resize", () => { if (innerWidth === stripW) return; stripW = innerWidth; clearTimeout(stripTimer); stripTimer = setTimeout(layoutStrips, 120); });
 layoutStrips();
 
 /* band pages via #artist-id */

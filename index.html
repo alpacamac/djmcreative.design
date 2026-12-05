@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJM Creative · Lighting Design</title>
+<meta name="description" content="DJM Creative: lighting design for touring artists. Based in Wollongong, NSW.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, the work does the talking.
+   IDEA: the room at blackout. Everything is dark until the photos light it.
+   PICTURE: full-bleed show photography; every band row is a lit stage.
+   COLOUR and TYPE: near-black haze, warm off-white, one cold "open white" highlight; Montserrat throughout.
+   LAYOUT: hero, quick links, one centred row per artist, about, contact, socials. */
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0e1013;--ink:#ece9e4;--dim:#9a978f;--line:#23262b;--hi:#cfe3ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:var(--h-pad-big,clamp(18px,2.2vw,30px)) max(4vw,16px);transition:background .4s,padding .4s ease}
+.top.solid{padding-block:var(--h-pad,14px)}
+.top.solid{background:rgba(7,8,10,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top img{height:var(--h-logo-big,clamp(44px,4.6vw,66px));width:auto;transition:height .4s ease}
+.top.solid img{height:var(--h-logo,34px)}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:13px;font-weight:500;letter-spacing:.04em}
+.top nav{--c:var(--q-cut,7px);--cut-line:var(--n-border,.14);--cut-fill:rgba(7,8,10,var(--n-bg,.6));-webkit-backdrop-filter:blur(var(--n-blur,8px));backdrop-filter:blur(var(--n-blur,8px));padding:4px clamp(16px,1.6vw,26px);transition:font-size .4s ease,gap .4s ease,background .4s,border-color .4s,padding .4s}
+.top.solid nav{--cut-line:0;--cut-fill:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:0}
+.top nav a{text-decoration:none;color:#d8d5cf;padding:10px 0}
+.top nav a:hover,.top nav a:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,880px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .slides{position:absolute;inset:0}
+.hero figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
+.hero figure.on{opacity:1}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+.hero figure::after{content:"";position:absolute;inset:0;background:rgba(7,8,10,var(--dim,0));pointer-events:none}
+.hero .shot img,.hero:hover .shot img{transform:none;cursor:default;transition:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,10,.55) 0%,rgba(7,8,10,0) 28%,rgba(7,8,10,.15) 55%,var(--bg) 100%),radial-gradient(ellipse 60% 55% at 50% 72%,rgba(7,8,10,.6) 0%,rgba(7,8,10,0) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,72px)}
+.hero .wrap{text-align:center}
+.hero h1{margin:0 auto;font-weight:700;font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;max-width:14ch}
+.hero p{margin:var(--b-gap,clamp(11px,calc(4px + 1.5vw),26px)) auto 0;color:#cfccc5;font-size:17px;max-width:46ch}
+.quick{display:block;text-align:center;text-wrap:balance;margin:22px auto 0;max-width:980px;line-height:1}
+.quick a{display:inline-block;margin:4px 3px;vertical-align:middle;white-space:nowrap}
+/* stylised rectangle: two cut corners; the outline is a 1px layer under a clipped fill */
+.cut{--c:var(--q-cut,7px);position:relative;isolation:isolate;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.cut::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(236,233,228,var(--cut-line,.25));transition:background .2s;
+  clip-path:polygon(evenodd,var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c),var(--c) 0,
+    calc(var(--c) + .41px) 1px,calc(100% - 1px) 1px,calc(100% - 1px) calc(100% - var(--c) - .41px),calc(100% - var(--c) - .41px) calc(100% - 1px),1px calc(100% - 1px),1px calc(var(--c) + .41px),calc(var(--c) + .41px) 1px)}
+.cut::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--cut-fill,rgba(7,8,10,.35));transition:background .2s}
+.quick a{font-size:13px;font-weight:500;text-decoration:none;padding:10px 16px;--cut-line:var(--q-border,.3);--cut-fill:rgba(7,8,10,var(--q-bg,.35));-webkit-backdrop-filter:blur(var(--q-blur,4px));backdrop-filter:blur(var(--q-blur,4px));transition:color .2s}
+.quick a:hover,.quick a:focus-visible{--cut-line:1;--cut-fill:var(--ink);color:var(--bg)}
+
+/* photo with credit */
+.shot{position:relative;margin:0;overflow:hidden;background:var(--bg2)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s;cursor:zoom-in}
+.shot figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:500;line-height:1;padding:7px 10px;border-radius:999px;background:rgba(7,8,10,.72);color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.shot figcaption a{pointer-events:auto;text-decoration:none}
+.shot figcaption a:hover{color:var(--hi)}
+.shot:hover figcaption,.shot:focus-within figcaption{opacity:1;transform:none}
+.shot:hover img{transform:scale(1.035)}
+.hero .shot figcaption{left:50%;right:auto;bottom:auto;top:76px;translate:-50% 0;z-index:3}
+.hero figure.on figcaption{opacity:1;transform:none}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:22px;height:2px;background:rgba(236,233,228,.35);transition:background .3s}
+.dots button.on::before{background:var(--ink)}
+@media (hover:none){.shot figcaption{opacity:.9;transform:none;font-size:11px;padding:5px 8px;left:6px;bottom:6px}.hero .shot figcaption{top:70px}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 26px;border:1px solid rgba(236,233,228,.35);border-radius:999px;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-decoration:none;color:var(--ink);background:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* artist rows: full-width strip of same-size photos, odd count, name + MORE overlaid on the centre */
+#work{padding:var(--a-top,clamp(32px,5vw,72px)) 0 0}
+.artist{position:relative;margin:0 0 var(--a-row-gap,clamp(14px,2vw,28px))}
+.strip{overflow:hidden;width:100%}
+.track{display:flex;gap:var(--a-gap,10px);width:max-content;will-change:transform;animation:drift var(--dur,60s) linear infinite;animation-direction:var(--dir,normal)}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
+.artist:hover .track,.artist:focus-within .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+.strip .shot{flex:none;width:var(--a-w,300px);height:var(--a-h,var(--a-w,300px))}
+.strip .ph{flex:none;width:var(--a-w,300px);height:var(--a-h,var(--a-w,300px));background:linear-gradient(160deg,#121418,#0b0c0f)}
+.artist .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 16px;
+  background:radial-gradient(ellipse var(--a-scrim-w,38%) 46% at 50% 50%,rgba(7,8,10,var(--a-scrim,.65)) 0%,rgba(7,8,10,0) 100%)}
+.artist h2{margin:0;font-weight:var(--a-weight,600);font-size:var(--a-title,clamp(28px,3.6vw,52px));line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.artist .sub{margin:var(--a-sub-gap,10px) 0 0;color:#e2dfd9;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.artist .over .btn{min-height:36px;padding:0 20px;pointer-events:auto;margin-top:var(--a-more-gap,clamp(18px,2.4vw,34px));border:0;border-radius:0;--cut-line:.55;--cut-fill:rgba(7,8,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.artist .over .btn:hover,.artist .over .btn:focus-visible{--cut-line:1;--cut-fill:var(--ink);background:none;color:var(--bg)}
+.artist .soonlbl{margin-top:var(--a-more-gap,clamp(18px,2.4vw,34px));font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+@media(max-width:600px){.strip .shot,.strip .ph{width:var(--a-w-sm,250px);height:var(--a-h-sm,var(--a-w-sm,250px))}}
+
+/* band page */
+.more{text-align:center;padding:clamp(40px,6vw,80px) 0 clamp(30px,5vw,60px)}
+.more h2{text-transform:uppercase;margin:0 0 22px;font-weight:600;font-size:clamp(22px,2.6vw,34px);letter-spacing:.14em}
+.more ul{list-style:none;margin:0 auto;padding:0;max-width:900px;text-wrap:balance;line-height:2.1;font-size:clamp(13px,1.3vw,15px);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.more li{display:inline-block;white-space:nowrap;margin:0 .8em}
+.band-page{display:none;padding:110px 0 80px;text-align:center}
+body.on-band .band-page{display:block}
+body.on-band main>section:not(.band-page),body.on-band .hero{display:none}
+.band-page h1{font-weight:500;font-size:clamp(32px,5vw,56px);margin:10px 0 4px;letter-spacing:.02em}
+.band-page .sub{color:var(--dim);margin:0 0 28px}
+.back{font-size:13px;color:var(--dim);text-decoration:none}
+.back:hover{color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.gallery .shot{aspect-ratio:3/2}
+.band-page .note{color:var(--dim);font-size:14px;margin-top:24px}
+
+/* caps: titles, buttons, labels everywhere except the info text at the bottom */
+.top nav,.hero h1,.hero p,.quick a,.artist h2,.artist .sub,.btn,.band-page h1,.band-page .sub,.back,.soon,.split h2,label,.socials span{text-transform:uppercase}
+.top nav{letter-spacing:.12em;font-size:var(--h-nav-big,clamp(13px,1.15vw,17px));transition:font-size .4s ease,gap .4s ease,background .4s,border-color .4s,padding .4s;gap:var(--h-nav-gap-big,clamp(18px,3vw,44px))}
+.top.solid nav{font-size:var(--h-nav,12px);gap:var(--h-nav-gap,clamp(14px,2.4vw,32px))}
+.hero h1{letter-spacing:.04em;font-size:clamp(19px,4.4vw,58px);line-height:1.1;max-width:none}
+.hero h1{display:inline-flex;flex-direction:column;align-items:center}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 .rule{display:block;align-self:stretch;height:var(--r-thick,2px);background:var(--ink);opacity:var(--r-op,.9);margin:var(--r-gap,clamp(3px,.45vw,7px)) 5px var(--r-gap,clamp(3px,.45vw,7px)) 7px;position:relative;top:clamp(-3px,calc(1px - .25vw),0px)}
+.hero h1 span:first-child{font-family:"Josefin Sans",Montserrat,sans-serif;font-weight:var(--t-weight,600);font-size:var(--t-size,clamp(30px,6.2vw,84px));line-height:1;letter-spacing:var(--t-track,.06em);margin-right:calc(var(--t-track,.06em) * -1);padding-top:.12em}
+.hero h1 span:last-child{font-size:var(--s-size,clamp(14px,2.2vw,30px));font-weight:var(--s-weight,600);letter-spacing:var(--s-track,.2em);line-height:1;margin-top:3px;padding-left:.2em}
+.hero p{letter-spacing:.14em;font-size:var(--b-size,13px);font-weight:500;max-width:min(100%,920px);text-wrap:balance}
+.quick a{letter-spacing:.1em;font-size:var(--q-size,11px)}
+.artist h2{letter-spacing:var(--a-track,.12em)}
+.band-page h1{letter-spacing:.1em}
+.artist .sub{letter-spacing:.14em;font-size:var(--a-sub,12px);font-weight:500}
+.band-page .sub{letter-spacing:.14em;font-size:12px;font-weight:500}
+.split h2{letter-spacing:.1em}
+label{letter-spacing:.12em;font-size:11px}
+.back{letter-spacing:.12em;font-size:12px}
+.socials span{letter-spacing:.12em;font-size:11px}
+
+/* about + contact */
+.split{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto;gap:clamp(48px,7vw,96px);padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
+.split h2{margin:0 0 18px;font-weight:500;font-size:clamp(26px,3.2vw,36px);line-height:1.1}
+.split p{color:#c9c6bf;max-width:60ch;margin:0 0 14px}
+.split>div{text-align:center}.split p{margin-inline:auto}.clients{justify-content:center}
+#form{text-align:left}#form>div:has(.btn){text-align:center}
+.clients{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:20px;padding:0;list-style:none;font-size:13px;color:var(--dim)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--dim)}
+input,textarea{font:16px Montserrat,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:44px}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formnote{font-size:13px;color:var(--dim);min-height:1.4em;margin:0}
+.formnote.err{color:#ff9a8f}
+.mail{font-size:14px;color:var(--dim)}
+@media(max-width:760px){.split{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.top nav a.hide-sm{display:none}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
+.socials{justify-content:center}
+footer img{height:28px;width:auto;opacity:.85}
+.socials{display:flex;flex-wrap:wrap;gap:10px 28px}
+.socials a{text-decoration:none;display:flex;flex-direction:column}
+.socials a b{color:var(--ink);font-weight:500;font-size:14px}
+.socials a:hover b{color:var(--hi)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(4,5,6,.96);display:none;align-items:center;justify-content:center;padding:56px 16px 64px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb p{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;color:var(--dim);margin:0}
+.lb p a{color:var(--ink);text-decoration:none}
+.lb button{position:absolute;background:none;border:0;color:var(--ink);font:300 34px/1 Montserrat,sans-serif;width:52px;height:52px;cursor:pointer}
+.lb .x{top:8px;right:8px}.lb .pv{left:4px;top:50%;translate:0 -50%}.lb .nx{right:4px;top:50%;translate:0 -50%}
+
+/* TEMP tuning panel */
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a href="#" aria-label="DJM Creative home"><img src="img/djm-logo-white.png" alt="DJM Creative"></a>
+  <nav class="cut">
+    <a href="#work">Portfolio</a>
+    <a href="#about" class="hide-sm">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="slides" id="heroSlides"></div>
+    <div class="wrap">
+      <h1><span>DJM Creative</span> <i class="rule" aria-hidden="true"></i> <span>Lighting &amp; show design</span></h1>
+      <p>Music and live events lighting designer, programmer, operator</p>
+      <div class="quick" id="quick"></div>
+      <div class="dots" id="dots" aria-label="Hero photos"></div>
+    </div>
+  </section>
+
+  <section id="work" aria-label="Selected work"></section>
+
+  <section class="wrap more" id="more" aria-label="More artists">
+    <h2>And many more</h2>
+    <ul id="moreList"></ul>
+  </section>
+
+  <section class="wrap band-page" id="bandPage" aria-live="polite"></section>
+
+  <section class="wrap split" id="about">
+    <div>
+      <h2>About</h2>
+      <p>DJM Creative is the lighting design studio of Dave McMahon, a Wollongong-based lighting designer and programmer.</p>
+      <p>Some shows are designed and toured start to finish; others are designed and programmed at home, then handed to the touring crew to run. Either way the goal is the same: a show that feels like the artist.</p>
+      <ul class="clients" id="clients"></ul>
+    </div>
+    <div id="contact">
+      <h2>Work together</h2>
+      <form id="form" novalidate>
+        <div class="row2">
+          <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label>Artist / project<input id="f-proj" name="project"></label>
+        <label>Message<textarea id="f-msg" name="message" required></textarea></label>
+        <div><button class="btn" type="submit">Send</button></div>
+        <p class="formnote" id="formnote" role="status"></p>
+      </form>
+      <p class="mail">Or email dave@djmcreative.design</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/djm-logo-white.png" alt="DJM Creative">
+    <div class="socials">
+      <a href="https://www.instagram.com/djmcreative/"><span>Instagram · studio</span><b>@djmcreative</b></a>
+      <a href="https://www.instagram.com/davomac/"><span>Instagram · personal + show photos</span><b>@davomac</b></a>
+    </div>
+    <span>© <span id="yr"></span> DJM Creative</span>
+  </div>
+</footer>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="pv" aria-label="Previous photo">‹</button>
+  <img alt="">
+  <button class="nx" aria-label="Next photo">›</button>
+  <p></p>
+</div>
+
+<script>
+{
+/* ============================================================
+   EDIT HERE: this list is the whole portfolio.
+   - Reorder artists by moving blocks up/down.
+   - Swap featured photos by changing the file names in "photos".
+   - "by" is the photo credit. Use "@handle" (links to Instagram),
+     a plain name, PREVIS for renders, or "" to hide the credit.
+   ============================================================ */
+const PREVIS = "Previs · DJM Creative";
+/* Hero photos fade between these every few seconds.
+   pos = which part of the photo stays in frame, dim = extra darkening (0 to 1) so the title reads. */
+const HERO = [
+  {src:"img/dmas-hero.jpg", by:"@tim2neal", alt:"DMA'S on stage in orange haze", pos:"50% 40%", dim:0},
+  {src:"img/khalid-1.jpg", by:"@jordankmunns", alt:"Khalid walking a mirrored blue stage at Sydney Opera House", pos:"50% 50%", dim:.1},
+  {src:"img/khalid-2.jpg", by:"@jordankmunns", alt:"Khalid and dancers in white light at Sydney Opera House", pos:"50% 40%", dim:.35},
+];
+const HERO_SECONDS = 6;
+
+const ARTISTS = [
+  {id:"dmas", name:"DMA'S", sub:"Lighting design · six years of tours across Australia",
+   photos:[["dmas-p01", "Jared Leibowitz"],["dmas-p02", "@mitchlowephoto"],["dmas-p03", "@mitchlowephoto"],["dmas-p04", "@mitchlowephoto"],["dmas-p05", "@mitchlowephoto"],["dmas-p06", "@mitchlowephoto"],["dmas-p07", "@moniquepizzica"],["dmas-p08", "@moniquepizzica"],["dmas-p09", "@moniquepizzica"],["dmas-p10", "@moniquepizzica"],["dmas-p11", "@moniquepizzica"],["dmas-p12", "@tim2neal"],["dmas-p13", "@tim2neal"],["dmas-p14", "@tim2neal"],["dmas-p15", "@jordankmunns"],["dmas-p16", "@jordankmunns"],["dmas-p17", "@charliehardy"],["dmas-p18", "@charliehardy"],["dmas-p19", "@charliehardy"],["dmas-p20", "@charliehardy"],["dmas-p21", "@charliehardy"],["dmas-p22", "@charliehardy"]]},
+  {id:"khalid", name:"Khalid", sub:"Sydney Opera House · Lighting design, programming & operating",
+   photos:[["khalid-2","@jordankmunns"],["khalid-3","@jordankmunns"],["khalid-1","@jordankmunns"],["khalid-4","@jordankmunns"]]},
+  {id:"crooked-colours", name:"Crooked Colours", sub:"2026 tour",
+   photos:[["cc-p01", ""],["cc-p02", ""],["cc-p03", ""],["cc-p04", ""],["cc-p05", ""],["cc-p06", ""],["cc-p07", ""],["cc-p08", ""],["cc-p09", ""]]},
+  {id:"ruel", name:"Ruel", sub:"Australia & New Zealand tour 2023",
+   photos:[["ruel-p01", "@vasilipapathanasopoulos"],["ruel-p02", "@vasilipapathanasopoulos"],["ruel-p03", "@vasilipapathanasopoulos"],["ruel-p04", ""],["ruel-p05", ""],["ruel-p06", ""],["ruel-p07", ""],["ruel-p08", ""],["ruel-p09", ""],["ruel-p10", ""],["ruel-p11", ""],["ruel-p12", ""],["ruel-p13", ""],["ruel-p14", ""],["ruel-p15", ""],["ruel-p16", ""],["ruel-p17", ""],["ruel-p18", "@gxbriellemxry"],["ruel-p19", "@gxbriellemxry"],["ruel-p20", "@gxbriellemxry"],["ruel-p21", "@gxbriellemxry"],["ruel-p22", "@gxbriellemxry"]]},
+  {id:"ricki-lee", name:"Ricki-Lee", sub:"Enmore Theatre",
+   photos:[["rl-p01", "@therickilee"],["rl-p02", "@therickilee"],["rl-p03", "@therickilee"],["rl-p04", "@therickilee"],["rl-p05", "@therickilee"]]},
+  {id:"the-vanns", name:"The Vanns", sub:"Last Of Your Kind tour",
+   photos:[["vanns-p01", "@senorfriday"],["vanns-p02", ""],["vanns-p03", ""],["vanns-p04", ""],["vanns-p05", ""],["vanns-p06", ""],["vanns-p07", ""],["vanns-p08", ""],["vanns-p09", "@claudiabillphoto"],["vanns-p10", "@claudiabillphoto"]]},
+  {id:"ocean-grove", name:"Ocean Grove", sub:"Brisbane",
+   photos:[["og-1","@tomxdrizners"],["og-2","@tomxdrizners"],["og-3","@tomxdrizners"],["og-4","@tomxdrizners"]]},
+  {id:"wade-forster", name:"Wade Forster", sub:"2026 Australian tour",
+   photos:[["wf-p01", "Gavin Bain"],["wf-p02", "Gavin Bain"],["wf-p03", "Gavin Bain"],["wf-p04", "Gavin Bain"],["wf-p05", "Gavin Bain"],["wf-p06", "Gavin Bain"]]},
+  {id:"nyxen", name:"Nyxen", sub:"Tanktop launch · Uni Bar",
+   photos:[["nyx-p01", "@tomhealyphoto"],["nyx-p02", "@tomhealyphoto"],["nyx-p03", "@tomhealyphoto"],["nyx-p04", "@liamdotm"],["nyx-p05", "@liamdotm"],["nyx-p06", "@liamdotm"],["nyx-p07", "@liamdotm"]]},
+];
+/* Artists worked with, no photos yet: shown under the photo rows as "AND MANY MORE". Add or remove names here. */
+const MORE_ARTISTS = ["BENEE","Billy Corgan","Brad Cox","CXLOE","Jess & Matt","Kate Miller-Heidke","LDRU","Malcolm Todd","Mansionair","Misterwives","Pacific Avenue"];
+/* ============================ end of edit area ============================ */
+/* shuffle each artist's photos on every visit */
+ARTISTS.forEach(a => { const p = a.photos; for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } });
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("moreList").innerHTML = MORE_ARTISTS.map(n => `<li>${esc(n)}</li>`).join(" ");
+document.getElementById("more").hidden = !MORE_ARTISTS.length;
+const credit = by => {
+  if (!by) return "";
+  if (by[0] === "@") return `<figcaption>📷 <a href="https://www.instagram.com/${esc(by.slice(1))}/">${esc(by)}</a></figcaption>`;
+  return `<figcaption>${by === PREVIS ? "" : "📷 "}${esc(by)}</figcaption>`;
+};
+const shot = (src, by, alt, i, set) =>
+  `<figure class="shot"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" data-set="${esc(set)}" data-i="${i}">${credit(by)}</figure>`;
+const src = f => `img/${f}.jpg`;
+
+const slides = document.getElementById("heroSlides"), dots = document.getElementById("dots");
+slides.innerHTML = HERO.map((h, i) =>
+  `<figure class="shot${i ? "" : " on"}" style="--pos:${esc(h.pos)};--dim:${+h.dim || 0}"><img src="${esc(h.src)}" alt="${esc(h.alt)}" ${i ? ' loading="lazy"' : ""}></figure>`).join("");
+dots.innerHTML = HERO.map((h, i) => `<button type="button" aria-label="Photo ${i + 1}"${i ? "" : ' class="on"'}></button>`).join("");
+let heroI = 0, heroTimer;
+const goHero = i => {
+  heroI = (i + HERO.length) % HERO.length;
+  [...slides.children].forEach((f, k) => f.classList.toggle("on", k === heroI));
+  [...dots.children].forEach((d, k) => d.classList.toggle("on", k === heroI));
+};
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const startHero = () => { clearInterval(heroTimer); if (!still && HERO.length > 1) heroTimer = setInterval(() => goHero(heroI + 1), HERO_SECONDS * 1000); };
+dots.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; goHero([...dots.children].indexOf(b)); startHero(); });
+document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(heroTimer) : startHero());
+startHero();
+
+document.getElementById("quick").innerHTML =
+  ARTISTS.map(a => `<a class="cut" href="#a-${a.id}">${esc(a.name)}</a>`).join(" ");
+document.getElementById("clients").innerHTML =
+  ARTISTS.map(a => `<li>${esc(a.name)}</li>`).join("");
+
+const work = document.getElementById("work");
+work.innerHTML = ARTISTS.map(a => `
+  <article class="artist" id="a-${a.id}">
+    <div class="strip" data-id="${a.id}"></div>
+    <div class="over">
+      <h2>${esc(a.name)}</h2>
+      ${a.photos.length ? `<a class="btn cut" href="#${a.id}">MORE</a>` : `<span class="soonlbl">Photos coming soon</span>`}
+    </div>
+  </article>`).join("");
+
+/* Each strip is a slowly drifting loop through all of that artist's photos.
+   One "block" repeats the photos until it is wider than the screen; two blocks sit side by side
+   and the track slides left by exactly one block, so the loop is seamless. Rows alternate direction.
+   Hover (or keyboard focus) pauses a row so the credit can be read and photos clicked. */
+function layoutStrips() {
+  const probe = work.querySelector(".strip");
+  if (!probe) return;
+  const tmp = document.createElement("div"); tmp.className = "ph"; probe.appendChild(tmp);
+  const w = tmp.getBoundingClientRect().width; tmp.remove();
+  const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--a-gap")) || 10;
+  const vw = probe.clientWidth;
+  const speed = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--a-speed")) || 22;
+  work.querySelectorAll(".strip").forEach((st, r) => {
+    const a = ARTISTS.find(x => x.id === st.dataset.id), L = a.photos.length;
+    if (!L) { st.innerHTML = `<div class="track" style="animation:none">${'<div class="ph"></div>'.repeat(Math.ceil(vw / (w + gap)) + 1)}</div>`; return; }
+    const reps = Math.max(1, Math.ceil((vw + w) / (L * (w + gap))));
+    const block = Array.from({length: L * reps}, (_, j) => {
+      const i = j % L, p = a.photos[i];
+      return shot(src(p[0]), p[1], `${a.name} live`, i, a.id);
+    }).join("");
+    const shift = L * reps * (w + gap);
+    st.innerHTML = `<div class="track" style="--shift:${shift}px;--dur:${(shift / speed).toFixed(1)}s;--dir:${r % 2 ? "reverse" : "normal"}">${block}${block.replace(/<img /g, '<img aria-hidden="true" ')}</div>`;
+  });
+}
+let stripTimer;
+addEventListener("resize", () => { clearTimeout(stripTimer); stripTimer = setTimeout(layoutStrips, 120); });
+layoutStrips();
+
+/* band pages via #artist-id */
+const page = document.getElementById("bandPage");
+function route() {
+  const id = location.hash.slice(1);
+  const a = ARTISTS.find(x => x.id === id && x.photos.length);
+  document.body.classList.toggle("on-band", !!a);
+  if (!a) { page.innerHTML = ""; return; }
+  page.innerHTML = `
+    <a class="back" href="#a-${a.id}">← All work</a>
+    <h1>${esc(a.name)}</h1><p class="sub">${esc(a.sub)}</p>
+    <div class="gallery">${a.photos.map((p, i) => shot(src(p[0]), p[1], `${a.name} live`, i, a.id)).join("")}</div>
+    <p class="note">More from this artist coming soon.</p>`;
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+
+/* header goes solid after the hero */
+const hdr = document.getElementById("top");
+const onScroll = () => hdr.classList.toggle("solid", scrollY > 60 || document.body.classList.contains("on-band"));
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* lightbox */
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
+let cur = [], idx = 0;
+const setsFor = set => set === "hero" ? HERO.map(h => [h.src.replace(/^img\/|\.jpg$/g, ""), h.by]) : (ARTISTS.find(a => a.id === set) || {photos:[]}).photos;
+function show(i) {
+  idx = (i + cur.length) % cur.length;
+  const [f, by] = cur[idx];
+  lbImg.src = src(f);
+  lbCap.innerHTML = by ? (by[0] === "@" ? `📷 <a href="https://www.instagram.com/${esc(by.slice(1))}/">${esc(by)}</a>` : esc(by)) : "";
+}
+document.addEventListener("click", e => {
+  const img = e.target.closest(".shot img[data-set]");
+  if (!img) return;
+  cur = setsFor(img.dataset.set); show(+img.dataset.i); clearInterval(heroTimer);
+  lb.classList.add("open"); lb.querySelector(".x").focus();
+});
+lb.querySelector(".x").onclick = () => { lb.classList.remove("open"); startHero(); };
+lb.querySelector(".pv").onclick = () => show(idx - 1);
+lb.querySelector(".nx").onclick = () => show(idx + 1);
+lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") show(idx - 1);
+  if (e.key === "ArrowRight") show(idx + 1);
+});
+
+/* contact form: opens the visitor's email app (form service to come) */
+const form = document.getElementById("form"), note = document.getElementById("formnote");
+form.addEventListener("input", () => { note.textContent = ""; note.classList.remove("err"); });
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = form.elements.name.value.trim(), email = form.elements.email.value.trim(), msg = form.elements.message.value.trim();
+  if (!name || !email || !msg) { note.textContent = "Add your name, email and a message first."; note.classList.add("err"); return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { note.textContent = "That email doesn't look right."; note.classList.add("err"); return; }
+  const proj = form.elements.project.value.trim();
+  const body = `${msg}\n\n${name}\n${email}`;
+  location.href = "mailto:dave@djmcreative.design?subject=" + encodeURIComponent("Enquiry" + (proj ? " – " + proj : "") + " (djmcreative.design)") + "&body=" + encodeURIComponent(body);
+  note.textContent = "Your email app should open with the message ready to send. If it doesn't, email dave@djmcreative.design.";
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+}
+</script>
+</body>
+</html>

@@ -78,21 +78,21 @@ img{display:block;max-width:100%}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* artist rows: full-width strip of same-size photos, odd count, name + MORE overlaid on the centre */
 #work{padding:var(--a-top,clamp(32px,5vw,72px)) 0 0}
-.artist{position:relative;margin:0 0 var(--a-row-gap,clamp(14px,2vw,28px))}
+.artist{position:relative;margin:0 0 var(--a-row-gap,22px)}
 .strip{overflow:hidden;width:100%}
-.track{display:flex;gap:var(--a-gap,10px);width:max-content;will-change:transform;animation:drift var(--dur,60s) linear infinite;animation-direction:var(--dir,normal)}
+.track{display:flex;gap:var(--a-gap,4px);width:max-content;will-change:transform;animation:drift var(--dur,60s) linear infinite;animation-direction:var(--dir,normal)}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
 .artist:hover .track,.artist:focus-within .track{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.track{animation:none}}
-.strip .shot{flex:none;width:var(--a-w,300px);height:var(--a-h,var(--a-w,300px))}
-.strip .ph{flex:none;width:var(--a-w,300px);height:var(--a-h,var(--a-w,300px));background:linear-gradient(160deg,#121418,#0b0c0f)}
+.strip .shot{flex:none;width:var(--a-w,clamp(300px,41vw,450px));height:var(--a-h,var(--a-w,clamp(300px,41vw,450px)))}
+.strip .ph{flex:none;width:var(--a-w,clamp(300px,41vw,450px));height:var(--a-h,var(--a-w,clamp(300px,41vw,450px)));background:linear-gradient(160deg,#121418,#0b0c0f)}
 .artist .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 16px;
-  background:radial-gradient(ellipse var(--a-scrim-w,38%) 46% at 50% 50%,rgba(7,8,10,var(--a-scrim,.65)) 0%,rgba(7,8,10,0) 100%)}
-.artist h2{margin:0;font-weight:var(--a-weight,600);font-size:var(--a-title,clamp(28px,3.6vw,52px));line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  background:radial-gradient(ellipse var(--a-scrim-w,23%) 46% at 50% 50%,rgba(7,8,10,var(--a-scrim,.65)) 0%,rgba(7,8,10,0) 100%)}
+.artist h2{margin:0;font-weight:var(--a-weight,600);font-size:var(--a-title,clamp(30px,4.4vw,48px));line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .artist .sub{margin:var(--a-sub-gap,10px) 0 0;color:#e2dfd9;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.artist .over .btn{min-height:36px;padding:0 20px;pointer-events:auto;margin-top:var(--a-more-gap,clamp(18px,2.4vw,34px));border:0;border-radius:0;--cut-line:.55;--cut-fill:rgba(7,8,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.artist .over .btn{min-height:36px;padding:0 20px;pointer-events:auto;margin-top:var(--a-more-gap,14px);border:0;border-radius:0;--cut-line:.55;--cut-fill:rgba(7,8,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .artist .over .btn:hover,.artist .over .btn:focus-visible{--cut-line:1;--cut-fill:var(--ink);background:none;color:var(--bg)}
-.artist .soonlbl{margin-top:var(--a-more-gap,clamp(18px,2.4vw,34px));font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.artist .soonlbl{margin-top:var(--a-more-gap,14px);font-size:11px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
 @media(max-width:600px){.strip .shot,.strip .ph{width:var(--a-w-sm,250px);height:var(--a-h-sm,var(--a-w-sm,250px))}}
 
 /* band page */
@@ -103,7 +103,7 @@ img{display:block;max-width:100%}
 .band-page{display:none;padding:110px 0 80px;text-align:center}
 body.on-band .band-page{display:block}
 body.on-band main>section:not(.band-page),body.on-band .hero{display:none}
-.band-page h1{font-weight:var(--a-weight,600);font-size:var(--a-title,clamp(28px,3.6vw,52px));line-height:1.05;margin:10px 0 var(--g-head-gap,28px);letter-spacing:.02em}
+.band-page h1{font-weight:var(--a-weight,600);font-size:var(--a-title,clamp(30px,4.4vw,48px));line-height:1.05;margin:10px 0 var(--g-head-gap,28px);letter-spacing:.02em}
 .band-page .sub{color:var(--dim);margin:0 0 28px}
 .back{font-size:13px;color:var(--dim);text-decoration:none}
 .back:hover{color:var(--ink)}

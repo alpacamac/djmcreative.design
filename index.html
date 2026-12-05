@@ -206,10 +206,9 @@ footer img{height:28px;width:auto;opacity:.85}
 
   <section class="wrap split" id="about">
     <div>
-      <h2>About</h2>
-      <p>DJM Creative is the lighting design studio of Dave McMahon, a Wollongong-based lighting designer and programmer.</p>
-      <p>Some shows are designed and toured start to finish; others are designed and programmed at home, then handed to the touring crew to run. Either way the goal is the same: a show that feels like the artist.</p>
-      <ul class="clients" id="clients"></ul>
+      <h2 id="ab-h">About</h2>
+      <p id="ab-1">DJM Creative is the lighting design studio of Dave McMahon, a Wollongong-based lighting designer and programmer.</p>
+      <p id="ab-2">Some shows are designed and toured start to finish; others are designed and programmed at home, then handed to the touring crew to run. Either way the goal is the same: a show that feels like the artist.</p>
     </div>
     <div id="contact">
       <h2>Work together</h2>
@@ -323,8 +322,6 @@ startHero();
 
 document.getElementById("quick").innerHTML =
   ARTISTS.map(a => `<a class="cut" href="#a-${a.id}">${esc(a.name)}</a>`).join(" ");
-document.getElementById("clients").innerHTML =
-  ARTISTS.map(a => `<li>${esc(a.name)}</li>`).join("");
 
 const work = document.getElementById("work");
 work.innerHTML = ARTISTS.map(a => `

@@ -103,12 +103,18 @@ img{display:block;max-width:100%}
 .band-page{display:none;padding:110px 0 80px;text-align:center}
 body.on-band .band-page{display:block}
 body.on-band main>section:not(.band-page),body.on-band .hero{display:none}
-.band-page h1{font-weight:500;font-size:clamp(32px,5vw,56px);margin:10px 0 4px;letter-spacing:.02em}
+.band-page h1{font-weight:var(--a-weight,600);font-size:var(--a-title,clamp(28px,3.6vw,52px));line-height:1.05;margin:10px 0 var(--g-head-gap,28px);letter-spacing:.02em}
 .band-page .sub{color:var(--dim);margin:0 0 28px}
 .back{font-size:13px;color:var(--dim);text-decoration:none}
 .back:hover{color:var(--ink)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
-.gallery .shot{aspect-ratio:3/2}
+.band-page{max-width:var(--g-max,1380px)}
+.gallery{columns:var(--g-cols,3);column-gap:var(--g-gap,10px);text-align:left}
+.gallery .shot{break-inside:avoid;margin:0 0 var(--g-gap,10px)}
+.gallery .shot img{height:auto;display:block}
+@media(max-width:900px){.gallery{columns:2}}@media(max-width:560px){.gallery{columns:1}}
+.bandnav{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(28px,4vw,48px)}
+.bandnav a{text-decoration:none}
+.bandnav .btn{border:0;border-radius:0;min-height:40px;padding:0 22px;--cut-line:.45;--cut-fill:rgba(7,8,10,.4)}
 .band-page .note{color:var(--dim);font-size:14px;margin-top:24px}
 
 /* caps: titles, buttons, labels everywhere except the info text at the bottom */
@@ -124,7 +130,7 @@ body.on-band main>section:not(.band-page),body.on-band .hero{display:none}
 .hero p{letter-spacing:.14em;font-size:var(--b-size,13px);font-weight:500;max-width:min(100%,920px);text-wrap:balance}
 .quick a{letter-spacing:.1em;font-size:var(--q-size,11px)}
 .artist h2{letter-spacing:var(--a-track,.12em)}
-.band-page h1{letter-spacing:.1em}
+.band-page h1{letter-spacing:var(--a-track,.12em)}
 .artist .sub{letter-spacing:.14em;font-size:var(--a-sub,12px);font-weight:500}
 .band-page .sub{letter-spacing:.14em;font-size:12px;font-weight:500}
 .split h2{letter-spacing:.1em}
@@ -263,27 +269,30 @@ const HERO = [
   {src:"img/dmas-hero.jpg", by:"@tim2neal", alt:"DMA'S on stage in orange haze", pos:"50% 40%", dim:0},
   {src:"img/khalid-1.jpg", by:"@jordankmunns", alt:"Khalid walking a mirrored blue stage at Sydney Opera House", pos:"50% 50%", dim:.1},
   {src:"img/khalid-2.jpg", by:"@jordankmunns", alt:"Khalid and dancers in white light at Sydney Opera House", pos:"50% 40%", dim:.35},
+  {src:"img/hero-ruel.jpg", by:"@gxbriellemxry", alt:"Ruel at Splendour in the Grass", pos:"50% 40%", dim:.15},
+  {src:"img/hero-vanns.jpg", by:"", alt:"The Vanns at The Forum", pos:"50% 40%", dim:.15},
+  {src:"img/hero-og.jpg", by:"@tomxdrizners", alt:"Ocean Grove live in Brisbane", pos:"50% 45%", dim:.15},
 ];
 const HERO_SECONDS = 6;
 
 const ARTISTS = [
   {id:"dmas", name:"DMA'S", sub:"Lighting design · six years of tours across Australia",
    photos:[["dmas-p01", "Jared Leibowitz"],["dmas-p02", "@mitchlowephoto"],["dmas-p03", "@mitchlowephoto"],["dmas-p04", "@mitchlowephoto"],["dmas-p05", "@mitchlowephoto"],["dmas-p06", "@mitchlowephoto"],["dmas-p07", "@moniquepizzica"],["dmas-p08", "@moniquepizzica"],["dmas-p09", "@moniquepizzica"],["dmas-p10", "@moniquepizzica"],["dmas-p11", "@moniquepizzica"],["dmas-p12", "@tim2neal"],["dmas-p13", "@tim2neal"],["dmas-p14", "@tim2neal"],["dmas-p15", "@jordankmunns"],["dmas-p16", "@jordankmunns"],["dmas-p17", "@charliehardy"],["dmas-p18", "@charliehardy"],["dmas-p19", "@charliehardy"],["dmas-p20", "@charliehardy"],["dmas-p21", "@charliehardy"],["dmas-p22", "@charliehardy"]]},
-  {id:"khalid", name:"Khalid", sub:"Sydney Opera House · Lighting design, programming & operating",
+  {id:"khalid", name:"Khalid", sub:"Sydney Opera House · Lighting Design, Programming & Operating",
    photos:[["khalid-2","@jordankmunns"],["khalid-3","@jordankmunns"],["khalid-1","@jordankmunns"],["khalid-4","@jordankmunns"]]},
-  {id:"crooked-colours", name:"Crooked Colours", sub:"2026 tour",
+  {id:"crooked-colours", name:"Crooked Colours", sub:"2026 Dirt Road Gold Tour",
    photos:[["cc-p01", ""],["cc-p02", ""],["cc-p03", ""],["cc-p04", ""],["cc-p05", ""],["cc-p06", ""],["cc-p07", ""],["cc-p08", ""],["cc-p09", ""]]},
-  {id:"ruel", name:"Ruel", sub:"Australia & New Zealand tour 2023",
-   photos:[["ruel-p01", "@vasilipapathanasopoulos"],["ruel-p02", "@vasilipapathanasopoulos"],["ruel-p03", "@vasilipapathanasopoulos"],["ruel-p04", ""],["ruel-p05", ""],["ruel-p06", ""],["ruel-p07", ""],["ruel-p08", ""],["ruel-p09", ""],["ruel-p10", ""],["ruel-p11", ""],["ruel-p12", ""],["ruel-p13", ""],["ruel-p14", ""],["ruel-p15", ""],["ruel-p16", ""],["ruel-p17", ""],["ruel-p18", "@gxbriellemxry"],["ruel-p19", "@gxbriellemxry"],["ruel-p20", "@gxbriellemxry"],["ruel-p21", "@gxbriellemxry"],["ruel-p22", "@gxbriellemxry"]]},
-  {id:"ricki-lee", name:"Ricki-Lee", sub:"Enmore Theatre",
-   photos:[["rl-p01", "@therickilee"],["rl-p02", "@therickilee"],["rl-p03", "@therickilee"],["rl-p04", "@therickilee"],["rl-p05", "@therickilee"]]},
-  {id:"the-vanns", name:"The Vanns", sub:"Last Of Your Kind tour",
+  {id:"ruel", name:"Ruel", sub:"4th Wall World Tour · Australia, New Zealand, Europe",
+   photos:[["ruel-p01", "@vasilipapathanasopoulos"],["ruel-p02", "@vasilipapathanasopoulos"],["ruel-p03", "@vasilipapathanasopoulos"],["ruel-p04", "@vasilipapathanasopoulos"],["ruel-p05", ""],["ruel-p06", ""],["ruel-p07", ""],["ruel-p08", ""],["ruel-p09", ""],["ruel-p10", ""],["ruel-p11", ""],["ruel-p12", ""],["ruel-p13", ""],["ruel-p14", ""],["ruel-p15", ""],["ruel-p16", ""],["ruel-p17", ""],["ruel-p18", ""],["ruel-p19", "@gxbriellemxry"],["ruel-p20", "@gxbriellemxry"],["ruel-p21", "@gxbriellemxry"],["ruel-p22", "@gxbriellemxry"],["ruel-p23", "@gxbriellemxry"]]},
+  {id:"ricki-lee", name:"Ricki-Lee", sub:"Enmore Theatre & Nova Red Room",
+   photos:[["rl-p01", "Previs · DJM Creative"],["rl-p02", "@therickilee"],["rl-p03", "@therickilee"],["rl-p04", "@therickilee"],["rl-p05", "@therickilee"],["rl-p06", "@therickilee"]]},
+  {id:"the-vanns", name:"The Vanns", sub:"Aus Tours and Festival Shows since 2019",
    photos:[["vanns-p01", "@senorfriday"],["vanns-p02", ""],["vanns-p03", ""],["vanns-p04", ""],["vanns-p05", ""],["vanns-p06", ""],["vanns-p07", ""],["vanns-p08", ""],["vanns-p09", "@claudiabillphoto"],["vanns-p10", "@claudiabillphoto"]]},
-  {id:"ocean-grove", name:"Ocean Grove", sub:"Brisbane",
-   photos:[["og-1","@tomxdrizners"],["og-2","@tomxdrizners"],["og-3","@tomxdrizners"],["og-4","@tomxdrizners"]]},
+  {id:"ocean-grove", name:"Ocean Grove", sub:"Aus Tours and Festivals since 2024",
+   photos:[["og-1", "@tomxdrizners"],["og-2", "@tomxdrizners"],["og-3", "@tomxdrizners"],["og-p04", "@tomxdrizners"],["og-p05", "@tomxdrizners"],["og-p06", "@tomxdrizners"],["og-p07", "@tomxdrizners"],["og-p08", "@tomxdrizners"],["og-p09", "@tomxdrizners"]]},
   {id:"wade-forster", name:"Wade Forster", sub:"2026 Australian tour",
    photos:[["wf-p01", "Gavin Bain"],["wf-p02", "Gavin Bain"],["wf-p03", "Gavin Bain"],["wf-p04", "Gavin Bain"],["wf-p05", "Gavin Bain"],["wf-p06", "Gavin Bain"]]},
-  {id:"nyxen", name:"Nyxen", sub:"Tanktop launch · Uni Bar",
+  {id:"nyxen", name:"Nyxen", sub:"Tour & Festival Lighting since 2018",
    photos:[["nyx-p01", "@tomhealyphoto"],["nyx-p02", "@tomhealyphoto"],["nyx-p03", "@tomhealyphoto"],["nyx-p04", "@liamdotm"],["nyx-p05", "@liamdotm"],["nyx-p06", "@liamdotm"],["nyx-p07", "@liamdotm"]]},
 ];
 /* Artists worked with, no photos yet: shown under the photo rows as "AND MANY MORE". Add or remove names here. */
@@ -370,9 +379,10 @@ function route() {
   if (!a) { page.innerHTML = ""; return; }
   page.innerHTML = `
     <a class="back" href="#a-${a.id}">← All work</a>
-    <h1>${esc(a.name)}</h1><p class="sub">${esc(a.sub)}</p>
+    <h1>${esc(a.name)}</h1>${a.sub ? `<p class="sub">${esc(a.sub)}</p>` : ""}
     <div class="gallery">${a.photos.map((p, i) => shot(src(p[0]), p[1], `${a.name} live`, i, a.id)).join("")}</div>
-    <p class="note">More from this artist coming soon.</p>`;
+    <nav class="bandnav">${(() => { const L = ARTISTS.filter(x => x.photos.length), k = L.indexOf(a), pv = L[(k - 1 + L.length) % L.length], nx = L[(k + 1) % L.length];
+      return `<a class="btn cut" href="#${pv.id}">← ${esc(pv.name)}</a><a class="btn cut" href="#${nx.id}">${esc(nx.name)} →</a>`; })()}</nav>`;
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
